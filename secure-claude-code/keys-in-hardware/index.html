@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keys held in hardware: Mac and Windows · chief-builder</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header><a class="brand" href="../../"><svg class="mark" viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="1.02" height="1.02"/><rect x="1" y="0" width="1.02" height="1.02"/><rect x="2" y="0" width="1.02" height="1.02"/><rect x="3" y="0" width="1.02" height="1.02"/><rect x="4" y="0" width="1.02" height="1.02"/><rect x="0" y="1" width="1.02" height="1.02"/><rect x="1" y="1" width="1.02" height="1.02"/><rect x="2" y="1" width="1.02" height="1.02"/><rect x="3" y="1" width="1.02" height="1.02"/><rect x="4" y="1" width="1.02" height="1.02"/><rect x="0" y="2" width="1.02" height="1.02"/><rect x="1" y="2" width="1.02" height="1.02"/><rect x="3" y="2" width="1.02" height="1.02"/><rect x="4" y="2" width="1.02" height="1.02"/><rect x="0" y="3" width="1.02" height="1.02"/><rect x="4" y="3" width="1.02" height="1.02"/></svg><span>chief-builder</span></a><span class="tagline">Evidence over opinion.</span></header>
+<main>
+<p class="kicker"><a href="../">Secure Claude Code – MCP &amp; LLM Gateway</a></p>
+<h1>Keys held in hardware: Mac and Windows</h1>
+<p class="meta">2:43 · For: Technologists and security architects · Describes release 0.19.0</p>
+<video controls preload="metadata" poster="../media/keys-in-hardware.jpg" data-name="secure-claude-code/keys-in-hardware">
+<source src="../media/keys-in-hardware.mp4" type="video/mp4"></video>
+<p class="lead">How the session key is kept in a Mac&#x27;s Secure Enclave or a Windows laptop&#x27;s TPM, what the signing helper will sign, and what hardware does not give you.</p>
+<h2>Transcript</h2>
+<div class="transcript">
+<p>A token tied to a key is only as safe as the key. If the key is a number in a program&#x27;s memory, a debugger can copy it out. The lab tried this on its own software key, and it worked.</p>
+<p>So the lab can keep the key where it cannot be copied from: the security chip in the laptop. On a Mac, that is the Secure Enclave. On Windows, the TPM. The chip makes the key, signs with it, and never gives it out.</p>
+<p>The broker does not talk to the chip. A small program, the signing helper, does. It answers three questions. What is the public key? Which addresses do you sign for? And: sign a proof for this address. There is no question that returns the private key.</p>
+<p>And the helper never signs what it is handed. The broker names an address, and the helper writes the whole proof itself. It does so only for four addresses that are built into it: the lab&#x27;s own servers. So a program that reaches the helper gets nothing it can use anywhere else.</p>
+<p>The helper is strict. One bad request, and it stops, and the key is gone with it. It also watches the screen. Lock the laptop, and the session ends. Each key lives for one session, and is never reused.</p>
+<p>The two laptops differ in how the key is kept. On a Mac, the key has no name. Only the helper&#x27;s process can reach it, and it disappears with that process.</p>
+<p>On Windows, the TPM&#x27;s key store needs a name for every key. So the helper makes the key with a random secret that only its own memory holds. Another program can find the key by its name, but without the secret, it is refused a signature. When the session ends, the helper deletes the key.</p>
+<p>To the servers, the two look exactly the same. The token, the proof, and every check at the gateway are identical.</p>
+<p>Now, what this does not give you. Hardware decides where the key lives, not who may use it: another program running as you can still ask for signatures while the session lasts. No server can tell a hardware key from a software one. Both helpers are unsigned local builds. And the broker&#x27;s own client key is still a file on the laptop.</p>
+<p>How was it checked? The broker&#x27;s side is tested everywhere, with a stand-in helper. The real helpers were run on a real Mac, and on one Windows 11 laptop. The screen lock was tried by hand.</p>
+<p>A key made in the chip, used for one session, and never copied off the machine.</p>
+</div>
+<nav class="around"><a href="../for-architects/">← For architects</a><a href="../a-tool-server-the-lab-did-not-write/">A tool server the lab did not write →</a></nav>
+</main>
+<footer><a href="https://github.com/chief-builder">github.com/chief-builder</a></footer>
+<script src="../../play.js"></script>
+</body>
+</html>

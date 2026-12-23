@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A tool server the lab did not write · chief-builder</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header><a class="brand" href="../../"><svg class="mark" viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="1.02" height="1.02"/><rect x="1" y="0" width="1.02" height="1.02"/><rect x="2" y="0" width="1.02" height="1.02"/><rect x="3" y="0" width="1.02" height="1.02"/><rect x="4" y="0" width="1.02" height="1.02"/><rect x="0" y="1" width="1.02" height="1.02"/><rect x="1" y="1" width="1.02" height="1.02"/><rect x="2" y="1" width="1.02" height="1.02"/><rect x="3" y="1" width="1.02" height="1.02"/><rect x="4" y="1" width="1.02" height="1.02"/><rect x="0" y="2" width="1.02" height="1.02"/><rect x="1" y="2" width="1.02" height="1.02"/><rect x="3" y="2" width="1.02" height="1.02"/><rect x="4" y="2" width="1.02" height="1.02"/><rect x="0" y="3" width="1.02" height="1.02"/><rect x="4" y="3" width="1.02" height="1.02"/></svg><span>chief-builder</span></a><span class="tagline">Evidence over opinion.</span></header>
+<main>
+<p class="kicker"><a href="../">Secure Claude Code – MCP &amp; LLM Gateway</a></p>
+<h1>A tool server the lab did not write</h1>
+<p class="meta">3:43 · For: Architects and security reviewers · Describes release 0.19.0</p>
+<video controls preload="metadata" poster="../media/a-tool-server-the-lab-did-not-write.jpg" data-name="secure-claude-code/a-tool-server-the-lab-did-not-write">
+<source src="../media/a-tool-server-the-lab-did-not-write.mp4" type="video/mp4"></video>
+<p class="lead">How the MCP gateway stands in front of GitHub&#x27;s tool server: who holds which secret, one list from two servers, which GitHub token a call uses, and what leaves the lab.</p>
+<h2>Transcript</h2>
+<div class="transcript">
+<p>So far, the lab&#x27;s tools came from a server the lab wrote. This video adds one it did not write: GitHub&#x27;s tool server, on the internet. The coding tool still sees one address, and one list of tools.</p>
+<p>Every secret for a tool server stays at the gateway. The laptop holds none of them. The gateway keeps one GitHub token for each person. Each token can read public repositories, and nothing else.</p>
+<p>A policy file says which server each tool comes from. Two tools come from the lab&#x27;s mock server. Three come from GitHub&#x27;s. The gateway checks that file when it starts. If a tool is listed under both servers, or under neither, the gateway does not start. The same if a person has no GitHub token. And the two server addresses are written in the code. A policy file cannot add a third.</p>
+<p>When the coding tool asks for its tools, the gateway asks both servers at the same time. GitHub&#x27;s server offers twenty-nine tools. The gateway keeps only the ones the policy gives to that server, and to this person. The other twenty-six are dropped.</p>
+<p>A tool counts only when it comes from the server the policy names for it. If GitHub&#x27;s server offered a tool with the name of a lab tool, it would be dropped. An outside server cannot put a tool on the list by naming it.</p>
+<p>For a call, the person&#x27;s rule comes first. Then the gateway looks up which server the tool comes from, and sends the call there, with this person&#x27;s own GitHub token. A tool the person may not use is refused, and nothing is sent anywhere.</p>
+<p>How does the gateway pick the right GitHub token? The person signs in by name. The authorization server turns that into a lab identity, and signs it into the token. The gateway keeps each GitHub token under that identity. Nothing in the request can choose it. In the lab, that is a file for each person, made by hand. For thousands of people, it would be each person&#x27;s own consent at GitHub, kept in a secrets manager.</p>
+<p>What goes to GitHub is the GitHub token, the tool&#x27;s name, and its arguments. What does not go is the lab&#x27;s token, the proof, and the person&#x27;s name. But a model wrote those arguments, and they can hold words from the prompt.</p>
+<p>GitHub&#x27;s server answers as a stream of events. The gateway accepts exactly one event, holding one complete result. A progress message, a second event, or a request for the person&#x27;s input is refused.</p>
+<p>If both servers answer, the person gets one list. If GitHub does not answer, the person still gets the lab&#x27;s tools, and the failure is logged. If neither answers, the request fails. And if one person&#x27;s GitHub token is refused, only that person loses GitHub&#x27;s tools.</p>
+<p>Three limits. The gateway checks the shape of a reply, not its words, so text that anyone on GitHub wrote goes to the model as it is. The gateway cannot check how narrow a token is. That is up to whoever makes it. And these are the only real secrets the lab holds. One gateway, two servers, and a secret for each stays in one place.</p>
+</div>
+<nav class="around"><a href="../keys-in-hardware/">← Keys held in hardware: Mac and Windows</a><a href="../when-something-goes-wrong/">When something goes wrong →</a></nav>
+</main>
+<footer><a href="https://github.com/chief-builder">github.com/chief-builder</a></footer>
+<script src="../../play.js"></script>
+</body>
+</html>

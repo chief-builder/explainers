@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From lab to deployment · chief-builder</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header><a class="brand" href="../../"><svg class="mark" viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="1.02" height="1.02"/><rect x="1" y="0" width="1.02" height="1.02"/><rect x="2" y="0" width="1.02" height="1.02"/><rect x="3" y="0" width="1.02" height="1.02"/><rect x="4" y="0" width="1.02" height="1.02"/><rect x="0" y="1" width="1.02" height="1.02"/><rect x="1" y="1" width="1.02" height="1.02"/><rect x="2" y="1" width="1.02" height="1.02"/><rect x="3" y="1" width="1.02" height="1.02"/><rect x="4" y="1" width="1.02" height="1.02"/><rect x="0" y="2" width="1.02" height="1.02"/><rect x="1" y="2" width="1.02" height="1.02"/><rect x="3" y="2" width="1.02" height="1.02"/><rect x="4" y="2" width="1.02" height="1.02"/><rect x="0" y="3" width="1.02" height="1.02"/><rect x="4" y="3" width="1.02" height="1.02"/></svg><span>chief-builder</span></a><span class="tagline">Evidence over opinion.</span></header>
+<main>
+<p class="kicker"><a href="../">Secure Claude Code – MCP &amp; LLM Gateway</a></p>
+<h1>From lab to deployment</h1>
+<p class="meta">3:39 · For: Architects, and product and risk leads · Describes release 0.19.0</p>
+<video controls preload="metadata" poster="../media/from-lab-to-deployment.jpg" data-name="secure-claude-code/from-lab-to-deployment">
+<source src="../media/from-lab-to-deployment.mp4" type="video/mp4"></video>
+<p class="lead">Five rules to keep, the parts to replace, how to reach every laptop, and what the lab does not answer. Advice, not a tested procedure.</p>
+<h2>Transcript</h2>
+<div class="transcript">
+<p>The lab shows a design on one machine, with two test users. An organization with a thousand developers would keep the design, and replace most of the parts. This video says which is which.</p>
+<p>One caution first. This is advice, not a tested procedure. Nothing said here about a larger deployment was built or run in this project.</p>
+<p>Five rules are worth keeping. First, the coding tool holds nothing worth stealing. Second, a token is short-lived, and tied to a key. Third, one token for each destination. Fourth, a secret for something downstream stays at its gateway. Fifth, each person&#x27;s tools are decided in one place, and written down. Each rule rests on a published standard, so none depends on the lab&#x27;s own code.</p>
+<p>Now, what to replace. Start with identity. In place of Keycloak and two test users, use the organization&#x27;s own identity provider, with its groups and its multi-factor sign-in. In place of the lab&#x27;s small authorization server, use the identity provider&#x27;s own token exchange, or a hardened service that keeps its signing key in a key management service.</p>
+<p>Next, the lab&#x27;s first listed limitation. The broker&#x27;s client key is a file on the laptop. Replace it with a credential for each device, issued by device management. Or move the exchange to a service off the laptop.</p>
+<p>Then, make the gateways a real service. Several instances, behind a load balancer. A shared store for used proofs. Central logs, with alerts. Tool rules taken from directory groups. And tool server tokens in a secrets manager. Certificates from the organization&#x27;s own authority. And at the gateways, a proof of the device, such as mutual TLS.</p>
+<p>Then, reach every laptop. Package the broker and the signing helper as one signed installer, pushed by device management. Make the hardware key the rule, which needs the device to prove it. And enforce on the servers every rule that matters, because a person can run a changed broker. Roll out in rings, starting with a pilot team. And set Claude Code&#x27;s managed settings, for what a person may do in the tool.</p>
+<p>The lab leaves some questions open. It was never measured under load. A person who is disabled keeps a running session for up to five minutes. An unlocked laptop in the wrong hands is not defended. And there is no spending limit, and no rule on what may be sent to a model. And images, thinking, and prompt caching are not carried to Bedrock.</p>
+<p>A reasonable order of work. One: run the lab as it is. Two: put in your own identity provider. Three: move the keys off files. Four: make the gateways a service. Five: take the tool rules from directory groups. Six: package the laptop side, and pilot with one team.</p>
+<p>Keep the five rules. Replace the parts. And check each step the way the lab does: break the rule on purpose, and see a test fail.</p>
+</div>
+<nav class="around"><a href="../todays-claude-code/">← Does it still work with today&#x27;s Claude Code?</a><span></span></nav>
+</main>
+<footer><a href="https://github.com/chief-builder">github.com/chief-builder</a></footer>
+<script src="../../play.js"></script>
+</body>
+</html>

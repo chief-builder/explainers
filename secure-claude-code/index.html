@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secure Claude Code – MCP &amp; LLM Gateway · chief-builder</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a class="brand" href="../"><svg class="mark" viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="1.02" height="1.02"/><rect x="1" y="0" width="1.02" height="1.02"/><rect x="2" y="0" width="1.02" height="1.02"/><rect x="3" y="0" width="1.02" height="1.02"/><rect x="4" y="0" width="1.02" height="1.02"/><rect x="0" y="1" width="1.02" height="1.02"/><rect x="1" y="1" width="1.02" height="1.02"/><rect x="2" y="1" width="1.02" height="1.02"/><rect x="3" y="1" width="1.02" height="1.02"/><rect x="4" y="1" width="1.02" height="1.02"/><rect x="0" y="2" width="1.02" height="1.02"/><rect x="1" y="2" width="1.02" height="1.02"/><rect x="3" y="2" width="1.02" height="1.02"/><rect x="4" y="2" width="1.02" height="1.02"/><rect x="0" y="3" width="1.02" height="1.02"/><rect x="4" y="3" width="1.02" height="1.02"/></svg><span>chief-builder</span></a><span class="tagline">Evidence over opinion.</span></header>
+<main>
+<p class="kicker"><a href="../">Explainers</a></p>
+<h1>Secure Claude Code – MCP &amp; LLM Gateway</h1>
+<p class="lead">A lab that puts Claude Code behind a model gateway and a tool gateway, with tokens that are useless to a thief. These videos explain how it works, what it stops and where it ends.</p>
+<p class="meta">14 videos · Describes release 0.19.0 · <a href="https://github.com/chief-builder/secure-claude-code-mcp-llm-gateway">The project on GitHub</a></p>
+<h2>Start here</h2>
+<div class="cards">
+<a class="card" href="the-whole-lab/"><img src="media/the-whole-lab.jpg" alt="" loading="lazy"><div><h3>The whole lab in one picture</h3><p class="meta">2:55 · Anyone starting out</p><p>Every part of the lab, where each runs, how a sign-in, a model request and a tool call travel between them, and who holds which secret.</p></div></a>
+<a class="card" href="the-idea-in-three-minutes/"><img src="media/the-idea-in-three-minutes.jpg" alt="" loading="lazy"><div><h3>The idea in three minutes</h3><p class="meta">3:22 · Anyone</p><p>A thief copies a token. What stops the thief, and where the protection ends, in plain language.</p></div></a>
+<a class="card" href="an-overview/"><img src="media/an-overview.jpg" alt="" loading="lazy"><div><h3>An overview</h3><p class="meta">1:54 · People new to the subject</p><p>The three ideas behind the lab.</p></div></a>
+<a class="card" href="watch-it-run/"><img src="media/watch-it-run.jpg" alt="" loading="lazy"><div><h3>Watch it run</h3><p class="meta">2:54 · Anyone who wants to see the real thing</p><p>A recorded run of the lab, narrated over its screenshots.</p></div></a>
+<a class="card" href="two-people-one-gate/"><img src="media/two-people-one-gate.jpg" alt="" loading="lazy"><div><h3>Two people, one gate</h3><p class="meta">2:06 · Anyone</p><p>Two users reach the same gate, and each gets only their own tools.</p></div></a>
+</div>
+<h2>How it works</h2>
+<div class="cards">
+<a class="card" href="for-architects/"><img src="media/for-architects.jpg" alt="" loading="lazy"><div><h3>For architects</h3><p class="meta">3:49 · Technologists and security architects</p><p>The token exchange, the proof on every request, key custody, and what a thief would need.</p></div></a>
+<a class="card" href="keys-in-hardware/"><img src="media/keys-in-hardware.jpg" alt="" loading="lazy"><div><h3>Keys held in hardware: Mac and Windows</h3><p class="meta">2:43 · Technologists and security architects</p><p>How the session key is kept in a Mac&#x27;s Secure Enclave or a Windows laptop&#x27;s TPM, what the signing helper will sign, and what hardware does not give you.</p></div></a>
+<a class="card" href="a-tool-server-the-lab-did-not-write/"><img src="media/a-tool-server-the-lab-did-not-write.jpg" alt="" loading="lazy"><div><h3>A tool server the lab did not write</h3><p class="meta">3:43 · Architects and security reviewers</p><p>How the MCP gateway stands in front of GitHub&#x27;s tool server: who holds which secret, one list from two servers, which GitHub token a call uses, and what leaves the lab.</p></div></a>
+<a class="card" href="when-something-goes-wrong/"><img src="media/when-something-goes-wrong.jpg" alt="" loading="lazy"><div><h3>When something goes wrong</h3><p class="meta">3:57 · Operators and architects</p><p>How a refusal or a breakdown is reported: a vague reply, an exact log, what each status means, and how to find the reason.</p></div></a>
+</div>
+<h2>Security and risk</h2>
+<div class="cards">
+<a class="card" href="who-could-attack-this/"><img src="media/who-could-attack-this.jpg" alt="" loading="lazy"><div><h3>Who could attack this, and what stops them</h3><p class="meta">4:09 · Security reviewers and risk managers</p><p>The threat model, one attacker at a time: what each of eight attackers tries, what stops them, and what the lab does not stop.</p></div></a>
+<a class="card" href="how-do-you-know-it-works/"><img src="media/how-do-you-know-it-works.jpg" alt="" loading="lazy"><div><h3>How do you know it works?</h3><p class="meta">2:31 · Technologists and risk managers</p><p>How the lab tests its own checks, what that found, and what a pass does not prove.</p></div></a>
+<a class="card" href="for-product-and-risk-managers/"><img src="media/for-product-and-risk-managers.jpg" alt="" loading="lazy"><div><h3>For product and risk managers</h3><p class="meta">3:05 · Product and risk managers</p><p>The controls, the evidence, the risk that remains, and the status.</p></div></a>
+</div>
+<h2>Running it for real</h2>
+<div class="cards">
+<a class="card" href="todays-claude-code/"><img src="media/todays-claude-code.jpg" alt="" loading="lazy"><div><h3>Does it still work with today&#x27;s Claude Code?</h3><p class="meta">2:57 · Engineers and operators</p><p>The daily check that tries the newest Claude Code against the lab, how the check was itself tested, and what a green run does not tell you.</p></div></a>
+<a class="card" href="from-lab-to-deployment/"><img src="media/from-lab-to-deployment.jpg" alt="" loading="lazy"><div><h3>From lab to deployment</h3><p class="meta">3:39 · Architects, and product and risk leads</p><p>Five rules to keep, the parts to replace, how to reach every laptop, and what the lab does not answer. Advice, not a tested procedure.</p></div></a>
+</div>
+</main>
+<footer><a href="https://github.com/chief-builder">github.com/chief-builder</a></footer>
+<script src="../play.js"></script>
+</body>
+</html>

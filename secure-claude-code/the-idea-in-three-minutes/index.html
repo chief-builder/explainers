@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The idea in three minutes · chief-builder</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header><a class="brand" href="../../"><svg class="mark" viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="1.02" height="1.02"/><rect x="1" y="0" width="1.02" height="1.02"/><rect x="2" y="0" width="1.02" height="1.02"/><rect x="3" y="0" width="1.02" height="1.02"/><rect x="4" y="0" width="1.02" height="1.02"/><rect x="0" y="1" width="1.02" height="1.02"/><rect x="1" y="1" width="1.02" height="1.02"/><rect x="2" y="1" width="1.02" height="1.02"/><rect x="3" y="1" width="1.02" height="1.02"/><rect x="4" y="1" width="1.02" height="1.02"/><rect x="0" y="2" width="1.02" height="1.02"/><rect x="1" y="2" width="1.02" height="1.02"/><rect x="3" y="2" width="1.02" height="1.02"/><rect x="4" y="2" width="1.02" height="1.02"/><rect x="0" y="3" width="1.02" height="1.02"/><rect x="4" y="3" width="1.02" height="1.02"/></svg><span>chief-builder</span></a><span class="tagline">Evidence over opinion.</span></header>
+<main>
+<p class="kicker"><a href="../">Secure Claude Code – MCP &amp; LLM Gateway</a></p>
+<h1>The idea in three minutes</h1>
+<p class="meta">3:22 · For: Anyone · Describes release 0.19.0</p>
+<video controls preload="metadata" poster="../media/the-idea-in-three-minutes.jpg" data-name="secure-claude-code/the-idea-in-three-minutes">
+<source src="../media/the-idea-in-three-minutes.mp4" type="video/mp4"></video>
+<p class="lead">A thief copies a token. What stops the thief, and where the protection ends, in plain language.</p>
+<h2>Transcript</h2>
+<div class="transcript">
+<p>Two fourteen in the morning. The house is asleep. On the kitchen table, a laptop still glows. Earlier today, its owner used an AI assistant to write code. To do that, the assistant needed a pass: a small secret file that says, let me in.</p>
+<p>Across town, someone else is awake. They do not want the laptop. They want the pass. Because in most companies, a pass like this works for anyone who holds it. Copy the file, and you become that developer.</p>
+<p>Tonight, they get the file.</p>
+<p>They take it to the gate: the one door that every request for the company&#x27;s AI has to pass through. They hold up the stolen pass. The gate stays shut. This pass was made together with a key. And every time it is used, it has to be signed with that key. The key was not in the file.</p>
+<p>So they try an old trick. Present it as the ordinary kind of pass, the kind that needs no signature. But the pass itself says it must be signed. The gate stays shut.</p>
+<p>Then, a cleverer idea. Earlier, they recorded a real request, signature and all. Now they play it back, exactly as it was. Shut again. Each signature is good for one request, at one moment. And the gate remembers every signature it has seen. Nothing works twice.</p>
+<p>Fine. Forget the pass. Somewhere on that laptop must be the real treasure: the master keys to the company&#x27;s cloud account. They search every folder. Nothing. The master keys never left the building behind the gate. The laptop never had them.</p>
+<p>That leaves the signing key itself. If it is kept in ordinary software, a skilled thief can dig it out. And with the key and the pass together, the gate opens. For five minutes. Then the pass expires, and it is worthless.</p>
+<p>But on this laptop, the key is not kept in software. It lives inside a chip that was built to keep secrets. The chip will sign. It will never hand over the key. There is nothing to copy. The theft ends here.</p>
+<p>By morning, the developer has no idea that anything happened. The gate does. It logged every refusal. But this is not a fairy tale. A thief already inside the laptop, running their own program as that developer, could ask the chip to sign for them. If the gate itself were broken into, none of this would help. And one long-lived key still sits on the laptop.</p>
+<p>What you just watched is a real, working project. Open code, built on open standards, with tests, and a written record of what was checked, and what was not. It guards AI models, and the tools an assistant can reach, so each person can use only the tools they are allowed. It is a lab, built with made-up identities. Not a product.</p>
+<p>For the engineers, here is the cast.</p>
+</div>
+<nav class="around"><a href="../the-whole-lab/">← The whole lab in one picture</a><a href="../an-overview/">An overview →</a></nav>
+</main>
+<footer><a href="https://github.com/chief-builder">github.com/chief-builder</a></footer>
+<script src="../../play.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How do you know it works? · chief-builder</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header><a class="brand" href="../../"><svg class="mark" viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="1.02" height="1.02"/><rect x="1" y="0" width="1.02" height="1.02"/><rect x="2" y="0" width="1.02" height="1.02"/><rect x="3" y="0" width="1.02" height="1.02"/><rect x="4" y="0" width="1.02" height="1.02"/><rect x="0" y="1" width="1.02" height="1.02"/><rect x="1" y="1" width="1.02" height="1.02"/><rect x="2" y="1" width="1.02" height="1.02"/><rect x="3" y="1" width="1.02" height="1.02"/><rect x="4" y="1" width="1.02" height="1.02"/><rect x="0" y="2" width="1.02" height="1.02"/><rect x="1" y="2" width="1.02" height="1.02"/><rect x="3" y="2" width="1.02" height="1.02"/><rect x="4" y="2" width="1.02" height="1.02"/><rect x="0" y="3" width="1.02" height="1.02"/><rect x="4" y="3" width="1.02" height="1.02"/></svg><span>chief-builder</span></a><span class="tagline">Evidence over opinion.</span></header>
+<main>
+<p class="kicker"><a href="../">Secure Claude Code – MCP &amp; LLM Gateway</a></p>
+<h1>How do you know it works?</h1>
+<p class="meta">2:31 · For: Technologists and risk managers · Describes release 0.19.0</p>
+<video controls preload="metadata" poster="../media/how-do-you-know-it-works.jpg" data-name="secure-claude-code/how-do-you-know-it-works">
+<source src="../media/how-do-you-know-it-works.mp4" type="video/mp4"></video>
+<p class="lead">How the lab tests its own checks, what that found, and what a pass does not prove.</p>
+<h2>Transcript</h2>
+<div class="transcript">
+<p>Every security project says that its own checks work. But how do you know? That is the fair question. This lab gives three answers, and then it says what those answers do not prove.</p>
+<p>Most tests check an example that someone thought of: this request gets that answer. A test like that can only find what its author expected to go wrong.</p>
+<p>So the lab writes each rule down in plain words first. For example: a one-time code from the server is accepted for sixty seconds, and no longer. Then a tool generates thousands of inputs, aimed at the limits, and the real code must agree with the rule on every one. Dozens of rules are checked this way.</p>
+<p>But a test that cannot fail checks nothing. So the code is broken on purpose: one small mistake at a time, in a copy that is thrown away. Each time, a test must fail. Hundreds of such mistakes are listed, and every one of them is caught.</p>
+<p>Some defects need two things to happen in an unlucky order. For those, the moving parts are described as a small model, and a checker tries every order of events. There are six models, one for each part of the lab where the order matters: a shared store, a sign-in record, a lock, a caller who leaves, a relay, and a session that is renewed. Each model has its own rules about timing.</p>
+<p>Here is one thing it found. A caller left at the instant the last piece of a response was ready. The caller received half a response, and the record said success. Nobody got past a check. But the record was wrong, and now it is fixed.</p>
+<p>In their first run, the two methods found six defects. All six were of low severity, and all six are fixed. Each fix has a test that failed before it.</p>
+<p>Here is what a pass does not prove. The inputs are generated, so they are never complete. The models are small: two processes, and two requests. And when an independent reviewer made forty-eight mistakes of its own, the first tests missed twenty-two of them. Each of those is now covered.</p>
+<p>So the claim is not that the lab is proven correct. The claim is that every rule is written down, every test has been shown to fail, and every gap that was found is on the record. Evidence over opinion.</p>
+</div>
+<nav class="around"><a href="../who-could-attack-this/">← Who could attack this, and what stops them</a><a href="../for-product-and-risk-managers/">For product and risk managers →</a></nav>
+</main>
+<footer><a href="https://github.com/chief-builder">github.com/chief-builder</a></footer>
+<script src="../../play.js"></script>
+</body>
+</html>

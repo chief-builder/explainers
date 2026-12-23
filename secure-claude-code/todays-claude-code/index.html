@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Does it still work with today&#x27;s Claude Code? · chief-builder</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header><a class="brand" href="../../"><svg class="mark" viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="1.02" height="1.02"/><rect x="1" y="0" width="1.02" height="1.02"/><rect x="2" y="0" width="1.02" height="1.02"/><rect x="3" y="0" width="1.02" height="1.02"/><rect x="4" y="0" width="1.02" height="1.02"/><rect x="0" y="1" width="1.02" height="1.02"/><rect x="1" y="1" width="1.02" height="1.02"/><rect x="2" y="1" width="1.02" height="1.02"/><rect x="3" y="1" width="1.02" height="1.02"/><rect x="4" y="1" width="1.02" height="1.02"/><rect x="0" y="2" width="1.02" height="1.02"/><rect x="1" y="2" width="1.02" height="1.02"/><rect x="3" y="2" width="1.02" height="1.02"/><rect x="4" y="2" width="1.02" height="1.02"/><rect x="0" y="3" width="1.02" height="1.02"/><rect x="4" y="3" width="1.02" height="1.02"/></svg><span>chief-builder</span></a><span class="tagline">Evidence over opinion.</span></header>
+<main>
+<p class="kicker"><a href="../">Secure Claude Code – MCP &amp; LLM Gateway</a></p>
+<h1>Does it still work with today&#x27;s Claude Code?</h1>
+<p class="meta">2:57 · For: Engineers and operators · Describes release 0.19.0</p>
+<video controls preload="metadata" poster="../media/todays-claude-code.jpg" data-name="secure-claude-code/todays-claude-code">
+<source src="../media/todays-claude-code.mp4" type="video/mp4"></video>
+<p class="lead">The daily check that tries the newest Claude Code against the lab, how the check was itself tested, and what a green run does not tell you.</p>
+<h2>Transcript</h2>
+<div class="transcript">
+<p>The lab&#x27;s code changes only when someone changes it. Claude Code is different. It updates itself, often several times a week. So the lab can break without anyone touching it.</p>
+<p>The broker starts Claude Code, and depends on five things about it. The options it is started with. The variables it is given. The form of its model requests. The form of its tool requests. And the record of the session that Claude Code prints: the tools it found, and its reply. None of these is promised to stay the same.</p>
+<p>So a job tries the newest Claude Code against the broker. It runs every day, on every push, or when a person starts it. It installs the newest release, and writes down the version. It needs no account, and no secret: the model is the lab&#x27;s mock.</p>
+<p>It runs three checks, each with the real Claude Code and a fixed prompt. One with text only. One with tools, from both tool servers. And one with tools through the Bedrock adapter.</p>
+<p>If all three pass, the run is green: this version works with the broker, for what the checks try. If one fails, the run is red, and the step that failed says which path broke.</p>
+<p>A check that cannot fail tells you nothing. So the broker was broken on purpose, twice. Once with a misspelt option. Once by looking for the wrong name in that record. Both times, the two tool checks failed, and the text check passed. So one check would not be enough. The text check alone would have missed both.</p>
+<p>The job is not required for a merge, on purpose. A new release could turn it red on a change that has nothing to do with Claude Code. So when it is red, the first question is: is the main branch red too? If yes, a new release broke something. If no, this change did.</p>
+<p>A green run does not cover everything. Not a session a person types in. Not Windows. Not an option that Claude Code quietly ignores. Not Claude Code&#x27;s own traffic to the internet. And not a real model.</p>
+<p>One more limit. GitHub sometimes skips a scheduled run. When that happens, nothing fails, and nothing warns you. The only sign is the date of the last run. Claude Code changes every week. So the lab checks it every day.</p>
+</div>
+<nav class="around"><a href="../for-product-and-risk-managers/">← For product and risk managers</a><a href="../from-lab-to-deployment/">From lab to deployment →</a></nav>
+</main>
+<footer><a href="https://github.com/chief-builder">github.com/chief-builder</a></footer>
+<script src="../../play.js"></script>
+</body>
+</html>

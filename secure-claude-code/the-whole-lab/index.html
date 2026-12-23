@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The whole lab in one picture · chief-builder</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header><a class="brand" href="../../"><svg class="mark" viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="1.02" height="1.02"/><rect x="1" y="0" width="1.02" height="1.02"/><rect x="2" y="0" width="1.02" height="1.02"/><rect x="3" y="0" width="1.02" height="1.02"/><rect x="4" y="0" width="1.02" height="1.02"/><rect x="0" y="1" width="1.02" height="1.02"/><rect x="1" y="1" width="1.02" height="1.02"/><rect x="2" y="1" width="1.02" height="1.02"/><rect x="3" y="1" width="1.02" height="1.02"/><rect x="4" y="1" width="1.02" height="1.02"/><rect x="0" y="2" width="1.02" height="1.02"/><rect x="1" y="2" width="1.02" height="1.02"/><rect x="3" y="2" width="1.02" height="1.02"/><rect x="4" y="2" width="1.02" height="1.02"/><rect x="0" y="3" width="1.02" height="1.02"/><rect x="4" y="3" width="1.02" height="1.02"/></svg><span>chief-builder</span></a><span class="tagline">Evidence over opinion.</span></header>
+<main>
+<p class="kicker"><a href="../">Secure Claude Code – MCP &amp; LLM Gateway</a></p>
+<h1>The whole lab in one picture</h1>
+<p class="meta">2:55 · For: Anyone starting out · Describes release 0.19.0</p>
+<video controls preload="metadata" poster="../media/the-whole-lab.jpg" data-name="secure-claude-code/the-whole-lab">
+<source src="../media/the-whole-lab.mp4" type="video/mp4"></video>
+<p class="lead">Every part of the lab, where each runs, how a sign-in, a model request and a tool call travel between them, and who holds which secret.</p>
+<h2>Transcript</h2>
+<div class="transcript">
+<p>Every other video shows one part of this lab. This one shows all of it: every part, where it runs, and who holds which secret.</p>
+<p>There are three places. The laptop, where the person works. The server side, which is one Mac in the local lab, or one host on AWS. And outside the lab: two services that the lab does not run.</p>
+<p>On the laptop are four parts. A browser, where the person signs in. Claude Code. The credential broker, which holds the tokens. And, as an option, a signing helper, which keeps the signing key in the laptop&#x27;s hardware.</p>
+<p>On the server side are four services. Keycloak checks the password. The authorization server issues the tokens. The model gateway stands in front of the model. The MCP gateway stands in front of the tools. Behind them are a mock model and a mock tool server, so the lab runs with no outside service at all.</p>
+<p>Outside are Amazon Bedrock, with a real model, and GitHub&#x27;s tool server. Both are optional. They are the only connections the lab makes to the outside.</p>
+<p>Now follow the lines. First, the sign-in. The person signs in at Keycloak, in the browser. The broker receives an ID token, and exchanges it at the authorization server for two tokens: one for each gateway.</p>
+<p>Next, a model request. Claude Code sends it to the broker, with nothing but a session secret. The broker adds the model token and a fresh proof, and sends it on to the model gateway. The gateway checks both, and calls the model. For Bedrock, it uses AWS credentials that only the gateway&#x27;s side holds.</p>
+<p>A tool call takes the same path on the other side. From Claude Code, to the broker, to the MCP gateway, and on to a tool server, with a secret that only that gateway holds.</p>
+<p>So, who holds what? Claude Code holds a session secret, which works at this broker only. The broker holds the two tokens, for five minutes each. The signing helper holds the private key. The model gateway holds the AWS credentials. The MCP gateway holds the tool servers&#x27; secrets, and the policy that says who may use which tool.</p>
+<p>Three things follow. A token alone is not enough: every request needs a fresh proof from the key. Each token works at one gateway only. And a secret for something downstream stays at its gateway.</p>
+<p>That is the whole lab. Every other video zooms in on one part of this picture.</p>
+</div>
+<nav class="around"><span></span><a href="../the-idea-in-three-minutes/">The idea in three minutes →</a></nav>
+</main>
+<footer><a href="https://github.com/chief-builder">github.com/chief-builder</a></footer>
+<script src="../../play.js"></script>
+</body>
+</html>

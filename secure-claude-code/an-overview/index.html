@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An overview · chief-builder</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header><a class="brand" href="../../"><svg class="mark" viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="1.02" height="1.02"/><rect x="1" y="0" width="1.02" height="1.02"/><rect x="2" y="0" width="1.02" height="1.02"/><rect x="3" y="0" width="1.02" height="1.02"/><rect x="4" y="0" width="1.02" height="1.02"/><rect x="0" y="1" width="1.02" height="1.02"/><rect x="1" y="1" width="1.02" height="1.02"/><rect x="2" y="1" width="1.02" height="1.02"/><rect x="3" y="1" width="1.02" height="1.02"/><rect x="4" y="1" width="1.02" height="1.02"/><rect x="0" y="2" width="1.02" height="1.02"/><rect x="1" y="2" width="1.02" height="1.02"/><rect x="3" y="2" width="1.02" height="1.02"/><rect x="4" y="2" width="1.02" height="1.02"/><rect x="0" y="3" width="1.02" height="1.02"/><rect x="4" y="3" width="1.02" height="1.02"/></svg><span>chief-builder</span></a><span class="tagline">Evidence over opinion.</span></header>
+<main>
+<p class="kicker"><a href="../">Secure Claude Code – MCP &amp; LLM Gateway</a></p>
+<h1>An overview</h1>
+<p class="meta">1:54 · For: People new to the subject · Describes release 0.19.0</p>
+<video controls preload="metadata" poster="../media/an-overview.jpg" data-name="secure-claude-code/an-overview">
+<source src="../media/an-overview.mp4" type="video/mp4"></video>
+<p class="lead">The three ideas behind the lab.</p>
+<h2>Transcript</h2>
+<div class="transcript">
+<p>AI coding assistants like Claude Code are remarkable. But to do their job, they need access: to your company&#x27;s AI models, and to its tools.</p>
+<p>Usually, that access is a secret sitting on a developer&#x27;s laptop: a cloud key, or an access token. And most of them work like cash: whoever holds one can spend it. One bad download, one stolen file, and a stranger is inside, looking exactly like you.</p>
+<p>This project is an open, working blueprint for a safer way. It rests on three simple ideas.</p>
+<p>One: keep the master keys off the laptop. The valuable cloud credentials live in a single guarded place, called a gateway. Your laptop never sees them, so there are no cloud keys there to steal.</p>
+<p>Two: tie every pass to a key on your machine. After you sign in, your laptop gets a pass. But every request must also be signed by a key that can be locked inside your laptop&#x27;s security chip, where it cannot be copied out. Steal the pass, and it is useless without that key.</p>
+<p>Three: everything expires fast, and nothing works twice. Each pass lasts five minutes. Each signature is good for exactly one request. Copy a request and send it again, and it gets refused.</p>
+<p>The same kind of guard stands in front of tools. Claude Code can see, and call, only the tools that you, personally, are allowed to use. Everything else stays invisible.</p>
+<p>It is a learning lab, not a product. It is built on open standards, its claims are backed by tests and written evidence, and its limits are spelled out, including what has not been verified yet. If you are building or reviewing AI access for your team, it shows how the pieces fit, in code you can actually run.</p>
+</div>
+<nav class="around"><a href="../the-idea-in-three-minutes/">← The idea in three minutes</a><a href="../watch-it-run/">Watch it run →</a></nav>
+</main>
+<footer><a href="https://github.com/chief-builder">github.com/chief-builder</a></footer>
+<script src="../../play.js"></script>
+</body>
+</html>

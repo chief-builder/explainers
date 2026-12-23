@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two people, one gate · chief-builder</title>
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header><a class="brand" href="../../"><svg class="mark" viewBox="0 0 5 4" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="1.02" height="1.02"/><rect x="1" y="0" width="1.02" height="1.02"/><rect x="2" y="0" width="1.02" height="1.02"/><rect x="3" y="0" width="1.02" height="1.02"/><rect x="4" y="0" width="1.02" height="1.02"/><rect x="0" y="1" width="1.02" height="1.02"/><rect x="1" y="1" width="1.02" height="1.02"/><rect x="2" y="1" width="1.02" height="1.02"/><rect x="3" y="1" width="1.02" height="1.02"/><rect x="4" y="1" width="1.02" height="1.02"/><rect x="0" y="2" width="1.02" height="1.02"/><rect x="1" y="2" width="1.02" height="1.02"/><rect x="3" y="2" width="1.02" height="1.02"/><rect x="4" y="2" width="1.02" height="1.02"/><rect x="0" y="3" width="1.02" height="1.02"/><rect x="4" y="3" width="1.02" height="1.02"/></svg><span>chief-builder</span></a><span class="tagline">Evidence over opinion.</span></header>
+<main>
+<p class="kicker"><a href="../">Secure Claude Code – MCP &amp; LLM Gateway</a></p>
+<h1>Two people, one gate</h1>
+<p class="meta">2:06 · For: Anyone · Describes release 0.19.0</p>
+<video controls preload="metadata" poster="../media/two-people-one-gate.jpg" data-name="secure-claude-code/two-people-one-gate">
+<source src="../media/two-people-one-gate.mp4" type="video/mp4"></video>
+<p class="lead">Two users reach the same gate, and each gets only their own tools.</p>
+<h2>Transcript</h2>
+<div class="transcript">
+<p>Two people. The same AI assistant. One gate, in front of every tool. And yet each of them will see something different. One is a developer. The other is an analyst. Every request their assistant makes goes through that gate.</p>
+<p>Each of them signs in, as themselves. And each gets a pass of their own, with their own name inside it. Nobody types that name. It is written by the service that checked who they are.</p>
+<p>Behind the gate are the tools the assistant can reach. Here there are two. One repeats a piece of text. The other adds numbers. The developer is allowed the first. The analyst is allowed both.</p>
+<p>So when each assistant asks which tools it has, the gate gives two different answers. The developer&#x27;s assistant sees one tool. It never learns that the other one exists.</p>
+<p>Suppose it asks for the adding tool anyway. The gate refuses, in the same words it uses for a tool that does not exist.</p>
+<p>Could the developer just claim to be the analyst? No. The gate never asks who you say you are. It reads the name inside the pass. And a pass only works with the key of the laptop it was made for.</p>
+<p>The gate also keeps a record: which person, and which tool. Never what was asked, and never the answer.</p>
+<p>This was run in a lab, with a real model, for both people. They are made-up people, with two small tools. The same gate can also stand in front of GitHub&#x27;s own tool server, which the lab did not write. Each person&#x27;s GitHub token stays at the gate, and never reaches a laptop. And the list of who may use what is a file, read when the gate starts. There are no roles or groups yet.</p>
+<p>Two people. One gate. Each with only their own tools.</p>
+</div>
+<nav class="around"><a href="../watch-it-run/">← Watch it run</a><a href="../for-architects/">For architects →</a></nav>
+</main>
+<footer><a href="https://github.com/chief-builder">github.com/chief-builder</a></footer>
+<script src="../../play.js"></script>
+</body>
+</html>
