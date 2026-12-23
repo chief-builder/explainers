@@ -6,7 +6,7 @@ import html, shutil, subprocess
 from pathlib import Path
 
 # The GoatCounter site code, as in https://CODE.goatcounter.com. Empty means nothing is counted.
-GOATCOUNTER = ""
+GOATCOUNTER = "chief-builder"
 
 HERE = Path(__file__).parent
 
